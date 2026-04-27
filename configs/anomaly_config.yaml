@@ -1,0 +1,28 @@
+# Anomaly detection model configuration
+# Usage: python -m src.tasks.infra_monitor --data data/sample/metrics.csv
+
+trainer:
+  mode: anomaly
+  seq_len: 512
+  patch_len: 16
+  stride: 16
+  d_model: 64
+  n_heads: 4
+  n_layers: 3
+  forecast_horizon: 0
+  learning_rate: 0.001
+  weight_decay: 0.01
+  max_epochs: 20
+  warmup_steps: 30
+  grad_clip: 1.0
+  batch_size: 16
+  log_interval: 5
+  output_dir: outputs/anomaly_model
+  device: cpu
+  seed: 42
+
+# Anomaly detection specific settings
+anomaly:
+  recon_weight: 0.7
+  attn_weight: 0.3
+  threshold_percentile: 95.0

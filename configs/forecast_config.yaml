@@ -1,0 +1,22 @@
+# Forecasting model configuration
+# Usage: python -m src.training.trainer --config configs/forecast_config.yaml
+
+trainer:
+  mode: forecast
+  seq_len: 512
+  patch_len: 16
+  stride: 16
+  d_model: 128
+  n_heads: 8
+  n_layers: 4
+  forecast_horizon: 96
+  learning_rate: 0.001
+  weight_decay: 0.01
+  max_epochs: 10
+  warmup_steps: 50
+  grad_clip: 1.0
+  batch_size: 32
+  log_interval: 10
+  output_dir: outputs/forecast_model
+  device: cpu
+  seed: 42
